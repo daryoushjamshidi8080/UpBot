@@ -1,0 +1,4 @@
+Kurigram==2.1.37
+pyaes==1.6.1
+PySocks==1.7.1
+python-decouple==3.8
