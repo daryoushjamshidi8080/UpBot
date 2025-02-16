@@ -40,7 +40,7 @@ logger.info('"Logger is configured successfully.')
 API_ID = config('API_ID',default=None, cast=int)
 API_HASH =config('API_HASH', default=None)
 BOT_TOKEN = config('BOT_TOKEN', default=None)
-OWNER = config('OWNER', default=None, cast=int)
+OWNER = config('OWNER', default=None)
 STEP = {}
 
 conn = sqlite3.connect('database.db')
@@ -50,6 +50,32 @@ cursor = conn.cursor()
 # Activate foreign key support
 cursor.execute("PRAGMA foreign_keys = ON;")
 
+#setting bot table 
+cursor.execute('''CREATE TABLE IF NOT EXISTS  settings(
+                id INTEGER PRIMARY KEY,
+                welcome_message TEXT, 
+                support_group_id TEXT,
+                support_account_username TEXT,
+                caption_movie TEXT
+               )''')
+
+
+cursor.execute(""" CREATE TABLE IF NOT EXISTS accounts(
+               id INTEGER PRIMARY KEY,
+               active INTEGER DEFAULT 1 CHECK(active IN (0, 1)) 
+            )
+""")
+cursor.execute(""" CREATE TABLE IF NOT EXISTS video(
+               id INTEGER PRIMARY KEY,
+               hash_id TEXT UNIQUE
+            )
+""")
+
+cursor.execute("""CREATE TABLE IF NOT EXISTS channels(
+               id INTEGER PRIMARY KEY,
+               chat_id_cahnnel INTEGER UNIQUE
+               ) 
+""")
 
 conn.commit()
 cursor.close()

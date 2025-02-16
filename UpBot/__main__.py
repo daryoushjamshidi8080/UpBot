@@ -26,7 +26,6 @@ for name in sorted(files):
     with open(name) as a :
         patt = Path(a.name)
         plugin_name = patt.stem
-        # load_plugins(plugin_name.replace('.py', ''))
         load_plugins(plugin_name, a.name)
 
 logger.info('Bot is Starting .. :)')
