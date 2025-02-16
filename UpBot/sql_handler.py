@@ -69,3 +69,27 @@ class Setting(Connected):
             traceback.print_exc()
             logger.exception('❌ Error fetching support_group_id')
             return None
+
+
+
+
+class VideoDB(Connected):
+    def add_video(self, hash_id: str):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'INSERT INTO video (hash_id) VALUES (?)',
+                    (hash_id,)
+                )
+                conn.commit()
+
+            logger.info(f'✅ Video with Hash ID {hash_id} has been saved successfully.')
+            return True
+        except sqlite3.IntegrityError:
+            logger.warning(f'⚠️ A video with this Hash ID is already saved.')
+            return False
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'❌ Error saving video with Hash ID {hash_id}')
+            return False

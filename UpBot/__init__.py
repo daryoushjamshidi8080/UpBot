@@ -66,7 +66,7 @@ cursor.execute(""" CREATE TABLE IF NOT EXISTS accounts(
             )
 """)
 cursor.execute(""" CREATE TABLE IF NOT EXISTS video(
-               id INTEGER PRIMARY KEY,
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
                hash_id TEXT UNIQUE
             )
 """)

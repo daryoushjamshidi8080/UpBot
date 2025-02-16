@@ -11,6 +11,6 @@ from pyrogram.types import Message
 async def start_not_regestered(client : Client, message : Message):
     from_user = message.from_user.id
 
-    print('hello world')
+    print(message)
 
 

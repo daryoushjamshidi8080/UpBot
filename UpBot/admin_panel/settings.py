@@ -61,7 +61,7 @@ async def set_support_group(client, callback_query):
 )
 
 
-@app.on_callback_query(filters.regex("^back_to_settings$"))
+@app.on_callback_query(filters.regex("^back_to_settings$") & StepFilter('AdminPanel') & OwnerFilter())
 async def back_to_settings(client: Client, callback_query):
     await callback_query.message.edit_text(
         "⚙️ تنظیمات ربات را انتخاب کنید:",

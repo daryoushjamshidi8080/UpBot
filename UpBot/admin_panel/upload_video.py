@@ -4,14 +4,19 @@ from pyrogram.types import Message
 from UpBot.filters import StepFilter, OwnerFilter
 from UpBot.buttons import AdminBtnPanel
 from pyrogram.types import ReplyKeyboardMarkup
+from UpBot.sql_handler import VideoDB
 import random
 import string
+from UpBot.sql_handler import Setting
+
 
 
 #button Object 
 admin_panel_btn = AdminBtnPanel()
 
-
+#db Object
+video_db = VideoDB()
+setting_db = Setting()
 
 
 
@@ -44,33 +49,47 @@ async def one_upload_videos(client, message):
     text = message.text
 
     await message.reply_text('کپشن مورد نظر خود را وارد کنید', reply_markup=ReplyKeyboardMarkup([['ندارد']],resize_keyboard=True))
-    STEP[from_user]=('GetCaptionOneUploads', message)
+    STEP[from_user]=('SaveOneUploads', message)
 
 
 
 
 
-@app.on_message(filters.private & StepFilter('GetCaptionOneUploads') )
-async def one_upload_videos(client, message):
-    from_user = message.from_user.id
-    text = message.text
-    STEP[from_user]=('SaveOneUploads', STEP[from_user][1], text)
+# @app.on_message(filters.private & StepFilter('GetCaptionOneUploads') )
+# async def one_upload_videos(client, message):
+#     from_user = message.from_user.id
+#     text = message.text
+#     STEP[from_user]=('SaveOneUploads', STEP[from_user][1], text)
 
 
 @app.on_message(filters.private & StepFilter('SaveOneUploads') )
 async def save_one_upload_videos(client, message):
     from_user = message.from_user.id
     text = message.text
-    
+    GROUP_ID =  setting_db.get_support_group()
+
+
+
+    if GROUP_ID == None:
+        await message.reply_text('لطف گروه پشتیبانی را از تنظظیمات اضافه کنید', reply_markup=admin_panel_btn.general())
+        STEP[from_user]= 'AdminPanel'
+        return
+
     try:
         unique_id = ''.join(random.choices(string.ascii_letters + string.digits , k=18))
+        file_id = STEP[from_user][1].video.file_id if STEP[from_user][1].video else STEP[from_user][1].document.file_id
+        print(file_id)
         if text == 'ندارد':
-            pass
+            caption_text =f'unique:{unique_id}'
         else:
-            print(STEP[from_user][1])
-            print('\n')
-            print(STEP[from_user][2])
 
+            caption_text = f'''
+            {text}
+
+            unique:{unique_id}''' 
+
+
+        await client.send_video(chat_id=int(GROUP_ID), video=file_id, caption=caption_text)
         await message.reply_text('ذخیره شد')
 
     except :
