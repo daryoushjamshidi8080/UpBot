@@ -3,3 +3,18 @@ Traceback (most recent call last):
   File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 98, in save_video
     with self.get_connection as conn:
 TypeError: 'method' object does not support the context manager protocol
+[ERROR - 2025-02-17 21:53:10,498] UpBot: error saving vidie hash_id A8692sfdyDY9J61r3x message
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 100, in save_video
+    cursor.execute(
+sqlite3.IntegrityError: UNIQUE constraint failed: video.hash_id
+[ERROR - 2025-02-17 21:53:11,854] UpBot: error saving vidie hash_id A8692sfdyDY9J61r3x message
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 100, in save_video
+    cursor.execute(
+sqlite3.IntegrityError: UNIQUE constraint failed: video.hash_id
+[ERROR - 2025-02-17 21:53:14,198] UpBot: error saving vidie hash_id A8692sfdyDY9J61r3x message
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 100, in save_video
+    cursor.execute(
+sqlite3.IntegrityError: UNIQUE constraint failed: video.hash_id

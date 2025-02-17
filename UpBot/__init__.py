@@ -68,7 +68,7 @@ cursor.execute(""" CREATE TABLE IF NOT EXISTS accounts(
 """)
 cursor.execute(""" CREATE TABLE IF NOT EXISTS video(
                id INTEGER PRIMARY KEY AUTOINCREMENT,
-               hash_id TEXT UNIQUE,
+               hash_id TEXT,
                message_id INTEGER UNIQUE,
                count_donwload INTEGER DEFAULT 1
             )
