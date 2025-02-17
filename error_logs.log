@@ -1,0 +1,5 @@
+[ERROR - 2025-02-17 16:33:52,227] UpBot: error saving vidie hash_id LTxDBFVBH62Ht9PKnB message
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 98, in save_video
+    with self.get_connection as conn:
+TypeError: 'method' object does not support the context manager protocol

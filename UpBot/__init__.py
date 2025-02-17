@@ -49,6 +49,7 @@ cursor = conn.cursor()
 
 # Activate foreign key support
 cursor.execute("PRAGMA foreign_keys = ON;")
+# cursor.execute('DROP TABLE video')
 
 #setting bot table 
 cursor.execute('''CREATE TABLE IF NOT EXISTS  settings(
@@ -67,7 +68,9 @@ cursor.execute(""" CREATE TABLE IF NOT EXISTS accounts(
 """)
 cursor.execute(""" CREATE TABLE IF NOT EXISTS video(
                id INTEGER PRIMARY KEY AUTOINCREMENT,
-               hash_id TEXT UNIQUE
+               hash_id TEXT UNIQUE,
+               message_id INTEGER UNIQUE,
+               count_donwload INTEGER DEFAULT 1
             )
 """)
 

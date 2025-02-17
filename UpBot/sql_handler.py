@@ -93,3 +93,14 @@ class VideoDB(Connected):
             traceback.print_exc()
             logger.exception(f'❌ Error saving video with Hash ID {hash_id}')
             return False
+    def save_video(self, info_video):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'INSERT INTO video (hash_id, message_id) VALUES (?, ?)',(info_video))
+                conn.commit()
+            logger.info(f'successfully save vidie hash_id {info_video[0]} message_id {info_video[1]}')
+        except Exception:
+            logger.exception(f'error saving vidie hash_id {info_video[0]} message')
+            traceback.print_exc()

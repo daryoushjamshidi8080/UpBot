@@ -80,18 +80,25 @@ async def save_one_upload_videos(client, message):
         file_id = STEP[from_user][1].video.file_id if STEP[from_user][1].video else STEP[from_user][1].document.file_id
         print(file_id)
         if text == 'ندارد':
-            caption_text =f'unique:{unique_id}'
+            caption_text = ' '
         else:
 
             caption_text = f'''
+
             {text}
+\n
+''' 
 
-            unique:{unique_id}''' 
-
-
-        await client.send_video(chat_id=int(GROUP_ID), video=file_id, caption=caption_text)
-        await message.reply_text('ذخیره شد')
-
+        if STEP[from_user][1].video:
+            sent_message = await client.send_video(chat_id=int(GROUP_ID), video=file_id, caption=caption_text)
+            video_db.save_video((unique_id, sent_message.id))
+            await message.reply_text('ذخیره شد', reply_markup=admin_panel_btn.general())
+        elif STEP[from_user][1].document:
+            sent_message = await client.send_document(chat_id=int(GROUP_ID), document=file_id, caption=caption_text)
+            video_db.save_video((unique_id, sent_message.id))
+            await message.reply_text('ذخیره شد', reply_markup=admin_panel_btn.general())
+        else:
+            await message.reply_text('  ذخیزه نشد فورمت ارسالی تعریف نشده ));', reply_markup=admin_panel_btn.general())
     except :
         await message.reply_text('ذخیره نشد از اول تلاش کنید',reply_markup=admin_panel_btn.add_video())
     finally:
