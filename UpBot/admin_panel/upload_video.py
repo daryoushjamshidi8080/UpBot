@@ -54,20 +54,12 @@ async def one_upload_videos(client, message):
 
 
 
-
-# @app.on_message(filters.private & StepFilter('GetCaptionOneUploads') )
-# async def one_upload_videos(client, message):
-#     from_user = message.from_user.id
-#     text = message.text
-#     STEP[from_user]=('SaveOneUploads', STEP[from_user][1], text)
-
-
 @app.on_message(filters.private & StepFilter('SaveOneUploads') )
 async def save_one_upload_videos(client, message):
     from_user = message.from_user.id
     text = message.text
     GROUP_ID =  setting_db.get_support_group()
-
+    username_bot = await client.get_me().username
 
 
     if GROUP_ID == None:
@@ -78,29 +70,34 @@ async def save_one_upload_videos(client, message):
     try:
         unique_id = ''.join(random.choices(string.ascii_letters + string.digits , k=18))
         file_id = STEP[from_user][1].video.file_id if STEP[from_user][1].video else STEP[from_user][1].document.file_id
-        print(file_id)
         if text == 'ندارد':
             caption_text = ' '
         else:
-
-            caption_text = f'''
-
-            {text}
-\n
-''' 
+            caption_text = f"📌 {text.strip()}\n\n━━━━━━━━━━━━"
+ 
 
         if STEP[from_user][1].video:
             sent_message = await client.send_video(chat_id=int(GROUP_ID), video=file_id, caption=caption_text)
             video_db.save_video((unique_id, sent_message.id))
-            await message.reply_text('ذخیره شد', reply_markup=admin_panel_btn.general())
+            await message.reply_text(
+    f"✅ ویدیو با موفقیت ذخیره شد!\n\n"
+    f"🔗 [مشاهده در تلگرام](https://t.me/{username_bot}?start={sent_message.id})",
+    reply_markup=admin_panel_btn.general()
+)
+            
         elif STEP[from_user][1].document:
             sent_message = await client.send_document(chat_id=int(GROUP_ID), document=file_id, caption=caption_text)
             video_db.save_video((unique_id, sent_message.id))
-            await message.reply_text('ذخیره شد', reply_markup=admin_panel_btn.general())
+            await message.reply_text(
+    f"✅ ویدیو با موفقیت ذخیره شد!\n\n"
+    f"🔗 [مشاهده در تلگرام](https://t.me/{username_bot}?start={sent_message.id})",
+    reply_markup=admin_panel_btn.general()
+)
         else:
             await message.reply_text('  ذخیزه نشد فورمت ارسالی تعریف نشده ));', reply_markup=admin_panel_btn.general())
+
     except :
-        await message.reply_text('ذخیره نشد از اول تلاش کنید',reply_markup=admin_panel_btn.add_video())
+        await message.reply_text('ذخیره نشد از اول تلاش کنید',reply_markup=admin_panel_btn.general())
     finally:
         STEP[from_user] = 'AdminPanel'
 

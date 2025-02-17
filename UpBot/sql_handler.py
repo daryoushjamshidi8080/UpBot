@@ -104,3 +104,21 @@ class VideoDB(Connected):
         except Exception:
             logger.exception(f'error saving vidie hash_id {info_video[0]} message')
             traceback.print_exc()
+    
+    def get_video_by_hash_id(self, hash_id: int):
+        #get video by hash
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'SELECT message_id FROM video WHERE hash_id = ?',
+                    (hash_id,)
+                )
+                result = cursor.fetchall()
+            
+            logger.info(f'�� Fetched Hash ID of video with message ID {hash_id}')
+            return result
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'�� Error fetching Hash ID of video with message ID {hash_id}')
+            return None
