@@ -122,3 +122,61 @@ class VideoDB(Connected):
             traceback.print_exc()
             logger.exception(f'�� Error fetching Hash ID of video with message ID {hash_id}')
             return None
+        
+
+class Channels(Connected):
+
+    def get_all_channel(self):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'SELECT id, chat_id_channel FROM channels ')
+                result = cursor.fetchall()
+            logger.info('Successfully fetch all channels')
+            return result
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error fetching channels')
+            return None
+    def delete_channel(self, chat_id_channel: int):
+        # Deleting a channel from the database
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'DELETE FROM channels WHERE chat_id_channel = ?',
+                    (chat_id_channel,)
+                )
+                if cursor.rowcount > 0:
+                    conn.commit()
+                    logger.info(f'Channel with chat_id_channel {chat_id_channel} deleted successfully.')
+                    return True
+                else:
+                    logger.warning(f'No channel found with chat_id_channel {chat_id_channel}.')
+                    return False
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error occurred while deleting channel with chat_id_channel {chat_id_channel}')
+            return None
+
+        
+    def add_channel(self, chat_id_channel: int):
+        # Adding a new channel to the database
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'INSERT INTO channels (chat_id_channel) VALUES (?)',
+                    (chat_id_channel,)
+                )
+                conn.commit()
+            
+            logger.info(f'Channel with chat_id_channel {chat_id_channel} added successfully.')
+        except sqlite3.IntegrityError:
+            logger.warning(f'Channel with chat_id_channel {chat_id_channel} already exists in the database.')
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error occurred while adding channel with chat_id_channel {chat_id_channel}')
+
+

@@ -18,3 +18,18 @@ Traceback (most recent call last):
   File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 100, in save_video
     cursor.execute(
 sqlite3.IntegrityError: UNIQUE constraint failed: video.hash_id
+[ERROR - 2025-02-20 02:35:33,651] UpBot: Error fetching channels
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 133, in get_all_channel
+    cursor.execute(
+sqlite3.OperationalError: no such column: chat_id_channel
+[ERROR - 2025-02-20 02:36:49,057] UpBot: Error fetching channels
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 133, in get_all_channel
+    cursor.execute(
+sqlite3.OperationalError: no such column: chat_id_channel
+[ERROR - 2025-02-20 02:38:00,689] UpBot: Error fetching channels
+Traceback (most recent call last):
+  File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 133, in get_all_channel
+    cursor.execute(
+sqlite3.OperationalError: no such column: chat_id_channel

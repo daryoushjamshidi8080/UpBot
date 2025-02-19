@@ -37,7 +37,7 @@ class AdminBtnPanel:
         btn = InlineKeyboardMarkup(
             [
                 [InlineKeyboardButton("✉️ پیام خوش‌آمدگویی", callback_data="set_welcome_message"), InlineKeyboardButton("💬 گروه پشتیبانی", callback_data="set_support_group")],
-                [InlineKeyboardButton("👤 اکانت پشتیبانی", callback_data="set_support_account"), InlineKeyboardButton("🎬 کپشن فیلم‌ها", callback_data="set_caption_movie")]
+                [InlineKeyboardButton("کانال پشتیبانی", callback_data="set_support_account"), InlineKeyboardButton("🎬 کپشن فیلم‌ها", callback_data="set_caption_movie")]
             ]
         )
         return btn

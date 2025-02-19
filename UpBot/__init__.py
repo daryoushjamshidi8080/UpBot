@@ -49,7 +49,7 @@ cursor = conn.cursor()
 
 # Activate foreign key support
 cursor.execute("PRAGMA foreign_keys = ON;")
-# cursor.execute('DROP TABLE video')
+# cursor.execute('DROP TABLE channels;')
 
 #setting bot table 
 cursor.execute('''CREATE TABLE IF NOT EXISTS  settings(
@@ -75,10 +75,9 @@ cursor.execute(""" CREATE TABLE IF NOT EXISTS video(
 """)
 
 cursor.execute("""CREATE TABLE IF NOT EXISTS channels(
-               id INTEGER PRIMARY KEY,
-               chat_id_cahnnel INTEGER UNIQUE
-               ) 
-""")
+    id INTEGER PRIMARY KEY,
+    chat_id_channel INTEGER UNIQUE
+)""")
 
 conn.commit()
 cursor.close()
