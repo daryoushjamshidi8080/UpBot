@@ -70,6 +70,21 @@ class Setting(Connected):
             logger.exception('❌ Error fetching support_group_id')
             return None
 
+    def get_support_channel(self):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute('SELECT chat_id_channel FROM channels')
+                result = cursor.fetchall()
+                
+                chat_id = result if result else None
+            
+            logger.info(f'✅ Successfully fetched support_group_id: {chat_id}')
+            return chat_id
+        except Exception:
+            traceback.print_exc()
+            logger.exception('❌ Error fetching support_group_id')
+            return None
 
 
 
