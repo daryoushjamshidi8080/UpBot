@@ -95,7 +95,9 @@ async def start_not_regestered(client : Client, message : Message):
                         elif msg.document:
                             await app.send_document(chat_id=message.chat.id, document=msg.document.file_id, caption=msg.caption)
                         await message_handler.send_message(client, chat_id, message)
-                    await message_handler.delete_after_timeout(client, chat_id, message.message_id, 16)
+
+                        print(message)
+                    # await message_handler.delete_after_timeout(client, chat_id, message.message_id, 16)
                     await message.reply_text('تا ۱۶ ثانیه دیگر حذف خواهد شد لطفا فیلم ها را فرواید در سیو مسیج های خود', reply_markup=ReplyKeyboardRemove())
                 except :
                     await message.reply_text(
