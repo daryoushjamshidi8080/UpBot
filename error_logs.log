@@ -33,3 +33,28 @@ Traceback (most recent call last):
   File "/home/daryoush/Codes/UpBot/UpBot/UpBot/sql_handler.py", line 133, in get_all_channel
     cursor.execute(
 sqlite3.OperationalError: no such column: chat_id_channel
+[ERROR - 2025-03-05 21:33:07,116] UpBot: Error fetching forced join channels
+Traceback (most recent call last):
+  File "/home/majidemoon/projects/UploaderDaryoush/UpBot/UpBot/sql_handler.py", line 221, in get_forced_join_channels
+    cursor.execute(
+sqlite3.OperationalError: no such column: channel_id
+[ERROR - 2025-03-05 21:34:08,055] UpBot: Error fetching forced join channels
+Traceback (most recent call last):
+  File "/home/majidemoon/projects/UploaderDaryoush/UpBot/UpBot/sql_handler.py", line 221, in get_forced_join_channels
+    cursor.execute(
+sqlite3.OperationalError: no such column: channel_id
+[ERROR - 2025-03-05 21:34:16,870] UpBot: Error fetching forced join channels
+Traceback (most recent call last):
+  File "/home/majidemoon/projects/UploaderDaryoush/UpBot/UpBot/sql_handler.py", line 221, in get_forced_join_channels
+    cursor.execute(
+sqlite3.OperationalError: no such column: channel_id
+[ERROR - 2025-03-05 21:34:35,264] UpBot: Error fetching forced join channels
+Traceback (most recent call last):
+  File "/home/majidemoon/projects/UploaderDaryoush/UpBot/UpBot/sql_handler.py", line 221, in get_forced_join_channels
+    cursor.execute(
+sqlite3.OperationalError: no such column: channel_id
+[ERROR - 2025-03-05 21:36:05,843] UpBot: Error fetching forced join channels
+Traceback (most recent call last):
+  File "/home/majidemoon/projects/UploaderDaryoush/UpBot/UpBot/sql_handler.py", line 221, in get_forced_join_channels
+    cursor.execute(
+sqlite3.OperationalError: no such column: channel_id

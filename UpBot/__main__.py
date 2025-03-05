@@ -5,6 +5,8 @@ from UpBot import logger, app
 from pathlib import Path
 import glob
 from UpBot.utils import load_plugins
+from UpBot.scheduler import start_scheduler
+import asyncio
 
 
 
@@ -31,5 +33,7 @@ for name in sorted(files):
 logger.info('Bot is Starting .. :)')
 
 if __name__ == "__main__":
-    app.run()
 
+    loop = asyncio.get_event_loop()
+    loop.create_task(start_scheduler())
+    app.run()

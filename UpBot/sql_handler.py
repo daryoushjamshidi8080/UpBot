@@ -138,6 +138,24 @@ class VideoDB(Connected):
             logger.exception(f'�� Error fetching Hash ID of video with message ID {hash_id}')
             return None
         
+    def get_video_by_id(self, message_id : int):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'SELECT message_id FROM video WHERE message_id = ?',
+                    (message_id,)
+                )
+                result = cursor.fetchall()
+            
+            logger.info(f'�� Fetched Hash ID of video with message ID {message_id}')
+            return result
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'�� Error fetching Hash ID of video with message ID {message_id}')
+            return None
+            
+        
 
 class Channels(Connected):
 
@@ -194,4 +212,78 @@ class Channels(Connected):
             traceback.print_exc()
             logger.exception(f'Error occurred while adding channel with chat_id_channel {chat_id_channel}')
 
+class ForcedJoinChannelHelper(Connected):
 
+    def get_forced_join_channels(self):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'SELECT chat_id_channel FROM channels')
+                result = cursor.fetchall()
+            logger.info('Successfully fetch all forced join channels')
+            return result
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error fetching forced join channels')
+            return []
+        
+
+class ForcedJoinUsersHelper(Connected):
+
+    def get_forced_join_user(self, user_id : int, channel_id : int):
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'SELECT user_id FROM forced_join_channels WHERE user_id = ? AND chat_id_channel = ?',
+                    (user_id, channel_id)
+                )
+                result = cursor.fetchone()
+            logger.info('Successfully fetch all forced join users')
+            return result
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error fetching forced join users')
+            return None
+
+    def delete_forced_join_user(self, user_id : int, channel_id : int):
+        # Deleting a channel from the database
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'DELETE FROM forced_join_channels WHERE user_id = ? AND chat_id_channel = ?',
+                    (user_id, channel_id)
+                )
+                if cursor.rowcount > 0:
+                    conn.commit()
+                    logger.info(f'Forced join user with user_id {user_id} and channel_id {channel_id} deleted successfully.')
+                    return True
+                else:
+                    logger.warning(f'No forced join user found with user_id {user_id} and channel_id {channel_id}.')
+                    return False
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error occurred while deleting forced join user with user_id {user_id} and channel_id {channel_id}')
+            return None
+        
+    def insert_forced_join_user(self, user_id : int, channel_id : int):
+        # Adding a new channel to the database
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    'INSERT INTO forced_join_channels (user_id, chat_id_channel) VALUES (?, ?)',
+                    (user_id, channel_id)
+                )
+                conn.commit()
+            
+            logger.info(f'Forced join user with user_id {user_id} and channel_id {channel_id} added successfully.')
+        except sqlite3.IntegrityError:
+            logger.warning(f'Forced join user with user_id {user_id} and channel_id {channel_id} already exists in the database.')
+        except Exception:
+            traceback.print_exc()
+            logger.exception(f'Error occurred while adding forced join user with user_id {user_id} and channel_id {channel_id}')
+        
+    

@@ -79,6 +79,16 @@ cursor.execute("""CREATE TABLE IF NOT EXISTS channels(
     chat_id_channel INTEGER UNIQUE
 )""")
 
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS forced_join_channels (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        chat_id_channel INTEGER,
+        user_id INTEGER,
+        FOREIGN KEY (chat_id_channel) REFERENCES channels(chat_id_channel) ON DELETE CASCADE
+    )
+""")
+
+
 conn.commit()
 cursor.close()
 conn.close()
@@ -91,3 +101,4 @@ app = Client("UpBot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 
 
 
+files_wait_for_delete = []
