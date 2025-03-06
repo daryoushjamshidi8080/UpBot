@@ -1,5 +1,6 @@
 from functools import wraps
 from UpBot.sql_handler import ForcedJoinUsersHelper, ForcedJoinChannelHelper
+from UpBot import logger
 from pyrogram import Client
 from pyrogram.types import Message, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Chat
 from pyrogram.errors import UserNotParticipant
@@ -37,6 +38,9 @@ def forced_join(func):
                         )
                     ]
                 )
+            except Exception as e:
+                logger.error(e)
+                
 
         if markup:
             if isinstance(message, CallbackQuery):
