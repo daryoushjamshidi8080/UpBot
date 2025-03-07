@@ -71,16 +71,15 @@ async def start_not_regestered(client : Client, message : Message):
                     message_ids = [video[0] for video in videos_id]
                     msgs = await client.get_messages(GROUP_ID, message_ids=message_ids)
                     for msg in msgs:
-                        print(msg)
                         if msg.video:
                             sended_message =await app.send_video(chat_id=message.chat.id, video=msg.video.file_id, caption=msg.caption)
                         elif msg.document:
                             sended_message = await app.send_document(chat_id=message.chat.id, document=msg.document.file_id, caption=msg.caption)
                         else:
-                            return
-                        
+                            pass
+                        files_wait_for_delete.append((sended_message.chat.id, sended_message.id, datetime.now()))
                     await message.reply_text('تا ۱۶ ثانیه دیگر حذف خواهد شد لطفا فیلم ها را فرواید در سیو مسیج های خود', reply_markup=ReplyKeyboardRemove())
-                    files_wait_for_delete.append((sended_message.chat.id, sended_message.id, datetime.now()))
+                    
                 except :
                     import traceback
                     print(traceback.format_exc())
@@ -121,10 +120,11 @@ async def start_not_regestered(client : Client, callback_query : CallbackQuery):
                         elif msg.document:
                             sended_message = await app.send_document(chat_id=callback_query.from_user.id, document=msg.document.file_id, caption=msg.caption)
                         else:
-                            return
+                            pass
+                        files_wait_for_delete.append((sended_message.chat.id, sended_message.id, datetime.now()))
                         
                     await callback_query.message.reply_text('تا ۱۶ ثانیه دیگر حذف خواهد شد لطفا فیلم ها را فرواید در سیو مسیج های خود', reply_markup=ReplyKeyboardRemove())
-                    files_wait_for_delete.append((sended_message.chat.id, sended_message.id, datetime.now()))
+                    
                 except :
                     import traceback
                     print(traceback.format_exc())

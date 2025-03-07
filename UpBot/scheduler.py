@@ -3,6 +3,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from datetime import datetime, timedelta
 
 async def check_files():
+    delete_list = []
     
     for file in files_wait_for_delete:
         chat_id = file[0]
@@ -11,6 +12,11 @@ async def check_files():
 
         if datetime.now() - time > timedelta(seconds=16):
             await app.delete_messages(chat_id, message_id)
+            delete_list.append(file)
+
+    for file in delete_list:
+        files_wait_for_delete.remove(file)
+
 
 
 
